@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "de.stylelabor"
-version = "7.1.5"
+version = "7.1.6"
 
 java {
     toolchain {
@@ -25,7 +25,7 @@ repositories {
 }
 
 dependencies {
-    // Paper API (26.2+ for modern support)
+    // Paper API: compile against 26.2, the oldest supported version
     compileOnly("io.papermc.paper:paper-api:26.2.build.+")
     
     // PlaceholderAPI
@@ -46,7 +46,8 @@ dependencies {
     // Testing
     testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-    testImplementation("io.papermc.paper:paper-api:26.2.build.+")
+    // Tests run against the newest supported version
+    testImplementation("io.papermc.paper:paper-api:26.4.1.build.+")
 }
 
 tasks {
