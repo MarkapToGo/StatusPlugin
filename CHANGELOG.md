@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [7.1.6] - 2026-12-23
+
+### Added
+- Support for Minecraft 26.4 and 26.4.1. The plugin is still compiled against Paper API 26.2 with `api-version: '26.2'`, so 26.2 and 26.3 servers keep working. Tests now run against Paper API 26.4.1.
+
+---
+
 ## [7.1.5] - 2026-10-09
 
 ### Added
