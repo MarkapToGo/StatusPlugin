@@ -21,16 +21,16 @@ A status in front of the name, in chat and in the tab list, like in CraftAttack.
 <summary>The same as text</summary>
 
 - **Show what you're up to:** Players pick a status. It stands in front of their name.
-- **A tidy tab list:** Sorted by status, with your own header and footer.
-- **Players suggest their own:** You accept or deny. Admins who are online hear about it.
+- **A tidy tab list:** Sorted by status, under your own header.
+- **Suggest your own:** Players send ideas, admins decide.
 - **Any color you like:** Gradients, hex colors and hover text with [MiniMessage](https://docs.advntr.dev/minimessage/format.html).
-- **Every death counts:** Next to the name, and as a total for the server.
+- **Every death counts:** Next to the name, and all added up.
 - **Rotating messages:** In the header or footer
 - **Countries:** Name or code, off at first
-- **Above the head:** Status as a nametag, if you like
+- **Above the head:** Status as a nametag
 - **PlaceholderAPI:** Use the values in other plugins
 - **TAB and LibertyBans:** Work together with it
-- **Your words:** Every message can be changed
+- **Your words:** Change every message
 
 </details>
 
