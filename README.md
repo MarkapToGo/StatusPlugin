@@ -47,38 +47,28 @@ You need a Paper server. Modrinth shows which Minecraft versions each file is fo
 
 ## Commands
 
-<img src="docs/pictures/commands.png" width="100%" alt="The commands for everyone and for admins, and the three permissions. The list below has the same as text.">
-
-Operators have all three permissions. You can lock any other status behind a permission too, see [Make it yours](#make-it-yours).
-
-<details>
-<summary>The same as text, with every option</summary>
-
 ```text
-For everyone
-  /status [status]                                  See your status or set a new one
-  /status-clear                                     Remove your status
-  /status-preview <status>                          See how a status looks in chat
-  /status-suggest <format>                          Suggest a new status
-  /status-suggest info                              Learn how to write one
-
-For admins
-  /status-admin set <player> <status>               Set the status of another player
-  /status-admin deaths <player> [view]              See how often someone died
-  /status-admin deaths <player> add <amount>        Add deaths (also: remove, set)
-  /status-admin deaths <player> reset               Back to zero
-  /status-admin requests list                       List the suggestions
-  /status-admin requests accept <id> <name>         Accept one and give it a name
-  /status-admin requests deny <id> <reason>         Deny one and say why
-  /status-admin reload                              Load the settings again
-
-Permissions
-  statusplugin.admin                                All admin commands and the status ADMIN
-  statusplugin.reload                               Only /status-admin reload
-  statusplugin.mod                                  The status MOD
+/status                        See your status
+/status <status>               Set a new one
+/status-clear                  Remove it
+/status-preview <status>       See how a status looks in chat
+/status-suggest <format>       Suggest a new status
+/status-suggest info           Learn how to write one
 ```
 
-</details>
+Admins also have `/status-admin`:
+
+```text
+set <player> <status>          Set the status of another player
+deaths <player>                See how often someone died
+deaths <player> add <amount>   Change it (also: remove, set, reset)
+requests list                  See what players suggested
+requests accept <id> <name>    Accept a suggestion and name it
+requests deny <id> <reason>    Deny it and say why
+reload                         Load the settings again
+```
+
+Players need no permission for their commands, and operators can use everything. To let someone else help, give them `statusplugin.admin` for all of `/status-admin`, `statusplugin.reload` for only the reload, or `statusplugin.mod` for the status `MOD`.
 
 ## Make it yours
 
@@ -152,7 +142,7 @@ The finished plugin is in `build/libs`.
 <summary>More for developers</summary>
 
 - [`benchmark`](benchmark) compares two versions of the plugin on a real server with 100 bots.
-- `./scripts/pictures.sh` draws the pictures on this page.
+- `./scripts/pictures.sh` draws the picture on this page.
 - [`CHANGELOG.md`](CHANGELOG.md) lists what changed in each version.
 
 </details>
