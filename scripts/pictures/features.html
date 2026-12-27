@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1300px;font:26px/1.4 -apple-system,"SF Pro Display",sans-serif;color:#3a2408;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+section{border-radius:28px;padding:36px;position:relative;overflow:hidden;height:470px}
+h2{font-size:42px;line-height:1.15;letter-spacing:-.02em;margin-bottom:10px}
+.wide{grid-column:1/-1}
+.hero{background:#8a4b0f;color:#fff;height:450px;display:flex;align-items:center;justify-content:space-between;padding:50px}
+.hero h2{font-size:56px}.hero p{font-size:31px;width:430px}
+.a{background:#fbf0d9}.b{background:#f5d793}.d{background:#3a2408;color:#fff}
+.game{background:#17130e;color:#fff;border-radius:20px;padding:26px 28px;font:600 23px/1.75 Menlo,monospace;white-space:nowrap}
+.game i{font-style:normal;color:#8d8d8d}.game s{text-decoration:none;color:#aaa}
+.art{position:absolute;left:36px;right:36px;bottom:36px}
+.row{display:flex;justify-content:space-between;gap:20px}
+.r{color:#ff5555}.dr{color:#e04545}.g{color:#ffaa00}.gr{color:#55ff55}.y{color:#ffff55}.aq{color:#55ffff}.p{color:#ff55ff}
+.grid{background:#fbf0d9;height:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:32px 24px}
+.grid div{display:flex;gap:16px;align-items:center;font-size:21px;line-height:1.3;color:#76592f}
+.grid b{display:block;font-size:24px;color:#3a2408}
+.grid span{flex:none;width:64px;height:64px;border-radius:14px;background:#3a2408;color:#ffc84a;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:600}
+</style>
+<section class="wide hero"><div><h2>Show what<br>you're up to</h2><p>Players pick a status. It stands in front of their name.</p></div>
+<div class="game" style="font-size:25px"><div><b class="dr">[★ ADMIN]</b> <b class="r">Mara</b> <i>»</i> Welcome back!</div><div><b class="y">[Building]</b> <s>Finn</s> <i>»</i> need more oak</div><div><b class="p">[LIVE]</b> <s>Juno</s> <i>»</i> say hi to chat</div><div><b class="s" style="color:#aaa">[AFK]</b> <s>Theo</s> <i>»</i> back in 5</div><div style="margin-top:12px;color:#8d8d8d">/status BUILDING<span style="color:#fff">▏</span></div></div></section>
+<section class="a"><h2>A tidy tab list</h2><p>Sorted by status, with your own header and footer.</p><div class="art game"><div style="text-align:center" class="g">★ YOUR SERVER ★</div><div class="row"><span><b class="dr">[★ ADMIN]</b> <b class="r">Mara</b></span><i>DE</i></div><div class="row"><span><b class="g">[VIP]</b> <s>Juno</s></span><i>US</i></div><div class="row"><span><b style="color:#aaa">[AFK]</b> <s>Theo</s></span><i>FR</i></div></div></section>
+<section class="b"><h2>Players suggest their own</h2><p>You accept or deny. Admins who are online hear about it.</p><div class="art game"><div style="color:#8d8d8d">/status-suggest</div><div>Finn: <b style="background:linear-gradient(90deg,#55ff55,#55ffff);-webkit-background-clip:text;color:transparent">[Redstoner]</b></div><div style="margin-top:8px;color:#8d8d8d">/status-admin requests <span class="gr">accept</span></div></div></section>
+<section class="b"><h2>Any color you like</h2><p>Gradients, hex colors and hover text with MiniMessage.</p><div class="art game" style="font-size:20px"><div style="color:#8d8d8d">&lt;gradient:gold:yellow&gt;</div><div style="font-size:46px;line-height:1.5"><b style="background:linear-gradient(90deg,#ffaa00,#ffff55);-webkit-background-clip:text;color:transparent">[Champion]</b></div></div></section>
+<section class="d"><h2>Every death counts</h2><p>Next to the name, and as a total for the server.</p><div class="art game" style="background:#17130e"><div class="row"><s>Finn</s><b class="r">☠ 42</b></div><div class="row"><s>Juno</s><b class="r">☠ 7</b></div><div class="row" style="border-top:2px solid #44382a;margin-top:8px;padding-top:8px"><i>Total deaths</i><b class="r">49</b></div></div></section>
+<section class="wide grid">
+<div><span>↻</span><p><b>Rotating messages</b>In the header or footer</p></div>
+<div><span>DE</span><p><b>Countries</b>Name or code, off at first</p></div>
+<div><span>▲</span><p><b>Above the head</b>Status as a nametag, if you like</p></div>
+<div><span>%</span><p><b>PlaceholderAPI</b>Use the values elsewhere</p></div>
+<div><span>TAB</span><p><b>TAB and LibertyBans</b>Work together with it</p></div>
+<div><span>Aa</span><p><b>Your words</b>Every message can be changed</p></div>
+</section>

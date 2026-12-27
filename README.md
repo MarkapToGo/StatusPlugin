@@ -1,75 +1,170 @@
+<div align="center">
+
+<img src="docs/icon.png" width="112" alt="The icon of StatusPlugin: the word STATUS in golden pixel letters">
 
 # StatusPlugin
 
-### The Ultimate Status & Chat Management Solution
+**Let your players show what they're up to.**<br>
+A status in front of the name, in chat and in the tab list, like in CraftAttack.
 
-![Java](https://img.shields.io/badge/Java-25-orange?style=for-the-badge&logo=openjdk) ![Paper](https://img.shields.io/badge/Paper-26.2%20to%2026.4.1-blue?style=for-the-badge&logo=paper) ![Version](https://img.shields.io/badge/Version-7.1.6-green?style=for-the-badge) ![License](https://img.shields.io/badge/License-CUSTOM_LICENSE-red?style=for-the-badge)
+[**Download on Modrinth**](https://modrinth.com/plugin/statusplugin-like-in-craftattack) &nbsp;·&nbsp; [GitHub releases](https://github.com/MarkapToGo/StatusPlugin/releases) &nbsp;·&nbsp; [Report a problem](https://github.com/MarkapToGo/StatusPlugin/issues)
+
+[What it can do](#what-it-can-do) &nbsp;·&nbsp; [Install](#install) &nbsp;·&nbsp; [Commands](#commands) &nbsp;·&nbsp; [Make it yours](#make-it-yours)
 
 </div>
 
+StatusPlugin is for Paper servers with Minecraft 26.2 to 26.4.1. It comes with 15 statuses, from `ADMIN` to `MINING`, and you can add as many of your own as you like.
+
+## What it can do
+
+<img src="docs/pictures/features.png" width="100%" alt="The features of StatusPlugin. The list below has the same as text.">
+
+<details>
+<summary>The same as text</summary>
+
+- **Show what you're up to:** Players pick a status. It stands in front of their name.
+- **A tidy tab list:** Sorted by status, with your own header and footer.
+- **Players suggest their own:** You accept or deny. Admins who are online hear about it.
+- **Any color you like:** Gradients, hex colors and hover text with [MiniMessage](https://docs.advntr.dev/minimessage/format.html).
+- **Every death counts:** Next to the name, and as a total for the server.
+- **Rotating messages:** In the header or footer
+- **Countries:** Name or code, off at first
+- **Above the head:** Status as a nametag, if you like
+- **PlaceholderAPI:** Use the values in other plugins
+- **TAB and LibertyBans:** Work together with it
+- **Your words:** Every message can be changed
+
+</details>
+
+## Install
+
+1. Download the file from [Modrinth](https://modrinth.com/plugin/statusplugin-like-in-craftattack/versions).
+2. Put it into the `plugins` folder of your server.
+3. Restart the server. Players can use `/status` right away.
+
+You need Paper 26.2 or later and Java 25. [PlaceholderAPI](https://modrinth.com/plugin/placeholderapi), TAB and LibertyBans are optional.
+
+> [!NOTE]
+> The tab list order and the nametags use scoreboard teams. If another plugin does too and they get in each other's way, switch off `tablist.sorting` and `nametag` in `config.yml`.
+
+## Commands
+
+**For everyone**
+
+| Command | What it does |
+|:--|:--|
+| `/status [status]` | Shows your status or sets a new one |
+| `/status-clear` | Removes your status |
+| `/status-preview <status>` | Shows how a status looks in chat |
+| `/status-suggest <format>` | Suggests a new status. `/status-suggest info` explains how. |
+
+**For admins**
+
+| Command | What it does |
+|:--|:--|
+| `/status-admin set <player> <status>` | Sets the status of another player |
+| `/status-admin deaths <player> <action> [amount]` | Shows or changes deaths: `view`, `add`, `remove`, `set`, `reset` |
+| `/status-admin requests list` | Lists the suggestions of players |
+| `/status-admin requests accept <id> <name>` | Accepts one and gives it a name |
+| `/status-admin requests deny <id> <reason>` | Denies one and says why |
+| `/status-admin reload` | Loads the settings again |
+
+| Permission | What it allows |
+|:--|:--|
+| `statusplugin.admin` | All admin commands and the status `ADMIN` |
+| `statusplugin.reload` | Only `/status-admin reload` |
+| `statusplugin.mod` | The status `MOD` |
+
+Operators have all three. You can lock any other status behind a permission too.
+
+## Make it yours
+
+The files are in `plugins/StatusPlugin`. After a change, run `/status-admin reload`.
+
+| File | What is in it |
+|:--|:--|
+| `status-options.yml` | The statuses, and who may use them |
+| `config.yml` | Chat, sorting, nametags, deaths, countries and suggestions |
+| `tablist.yml` | Header, footer and rotating messages |
+| `language.yml` | Every message of the plugin |
+
+A new status is one line in `status-options.yml`:
+
+```yaml
+statuses:
+  CHAMPION: "<gradient:gold:yellow>[Champion]</gradient>"
+
+restrictions:
+  CHAMPION: "myserver.champion"   # leave this out to allow everyone
+```
+
+> [!IMPORTANT]
+> Countries are off at first, for privacy. If you switch them on, the plugin sends the IP addresses of your players to ip-api.com, or to iplocation.net if that fails.
+
+<details>
+<summary>Placeholders for the tab list</summary>
+
+These work in the header, the footer and the rotating messages:
+
+| Placeholder | What it shows |
+|:--|:--|
+| `<status>` `<player>` | Status and name of the player |
+| `<deaths>` `<deaths_formatted>` `<total_deaths>` | Deaths as a number, as `[☠ 5]`, and of the whole server |
+| `<country>` `<countrycode>` | Country, such as `Germany` or `DE` |
+| `<online>` `<max>` | Players online and the most that fit |
+| `<overworld>` `<nether>` `<end>` | Players in each world |
+| `<tps>` `<tps_5m>` `<tps_15m>` | TPS over 1, 5 and 15 minutes |
+| `<mspt>` `<performance>` | Milliseconds per tick, and the TPS in color |
+| `<time>` | Time of the server |
+| `<rotating>` | The current rotating message |
+
+</details>
+
+<details>
+<summary>Placeholders for PlaceholderAPI</summary>
+
+| Placeholder | What it shows |
+|:--|:--|
+| `%statusplugin_status%` `%statusplugin_status_raw%` | The status of the player |
+| `%statusplugin_deaths%` `%statusplugin_deaths_formatted%` | The deaths of the player |
+| `%statusplugin_total_deaths%` `%statusplugin_total_deaths_raw%` | The deaths of the whole server |
+| `%statusplugin_country%` `%statusplugin_countrycode%` | The country of the player |
+| `%statusplugin_performance%` `%statusplugin_mspt%` | How well the server runs |
+
+</details>
+
+## Build it yourself
+
+You need Java 25.
+
+```bash
+git clone https://github.com/MarkapToGo/StatusPlugin.git
+cd StatusPlugin
+./gradlew build
+```
+
+The finished plugin is in `build/libs`.
+
+<details>
+<summary>More for developers</summary>
+
+- [`benchmark`](benchmark) compares two versions of the plugin on a real server with 100 bots.
+- `./scripts/pictures.sh` draws the picture on this page.
+- [`CHANGELOG.md`](CHANGELOG.md) lists what changed in each version.
+
+</details>
+
+## License
+
+StatusPlugin has [its own license](LICENSE). In short:
+
+| | |
+|:--|:--|
+| ✓ | Change the code for yourself or your server |
+| ✓ | Share and fork the source code on GitHub or GitLab |
+| – | Upload it to Modrinth, SpigotMC, Hangar, CurseForge or similar sites |
+| – | Sell it, changed or not |
+
 ---
 
-## ✨ Features
-
-* **Advanced Formatting**: Full MiniMessage support (gradients, hex colors, hover events) for chat, tablist, and nametags..
-* **Status System**: Create custom statuses (Admin, VIP, etc.) with unique prefixes.
-* **Tab List Control**:
-  * Animated headers/footers.
-  * **Rotating Messages**: Add scrolling lines with `<rotating>`.
-  * **Sorting**: Sort players by rank (Owner > Admin > Member > AFK > NO STATUS).
-  * **Stats**: Display deaths, country, TPS, Ping ... .
-* *Country Display**: Automatically show player flags/countries in tab/chat (GeoIP).
-* **Death Tracking**: count and display player deaths with custom formatting `[☠ 5]`.
-* **Integrations**:
-  * **PlaceholderAPI**: Full support for placeholders.
-  * **LibertyBans**: Custom mute/ban notification styling.
-  * **TAB**: seamless compatibility if you prefer using TAB plugin.
-  * **Use of Paper's modern chat system for maximum compatibility with other plugins.**
-
-## 📦 Installation
-
-1. Download the latest JAR.
-2. Drop it into your server's `plugins` folder.
-3. Restart the server.
-4. Edit `plugins/StatusPlugin/config.yml` to your liking.
-
-## 🛠️ Commands & Permissions
-
-| Command | Permission | Description |
-| :--- | :--- | :--- |
-| `/status [option]` | None | View current status or set a new status |
-| `/status-clear` | None | Clear your active status |
-| `/status-preview <status>` | None | Preview how a status looks in chat |
-| `/status-suggest <format>` | None | Suggest a custom status (`/status-suggest info` for help) |
-| `/status-admin set <player> <status>` | `statusplugin.admin` | Set another player's status |
-| `/status-admin reload` | `statusplugin.reload` / `statusplugin.admin` | Reload plugin configuration |
-| `/status-admin deaths <player> <action> [amount]` | `statusplugin.admin` | View or modify player death counts |
-| `/status-admin requests [list\|accept\|deny]` | `statusplugin.admin` | Review and manage player status suggestions |
-
-### Status Permissions
-* Individual status options can be restricted via permissions in `status-options.yml` (e.g. `statusplugin.admin`, `statusplugin.mod`).
-
-## 🧩 Configuration
-
-The plugin generates several config files:
-
-* `config.yml`: Main settings (Chat, Integrations, GeoIP).
-* `status-options.yml`: Define your statuses and their formats.
-* `tablist.yml`: Configure header, footer, and player list format.
-* `language.yml`: Translate all plugin messages.
-
-## 🔄 Update Checker
-
-We use **Modrinth** for updates.
-
-* Admins get notified on join if a new version is available.
-* Automatic version comparison against `paper-plugin.yml`.
-
-## 📄 License
-
-This project is licensed under a **Custom License**.
-
-* ✅ You **CAN** modify the code and host source on GitHub.
-* ❌ You **CANNOT** upload the plugin to platforms like SpigotMC, Modrinth, or CurseForge.
-
-See the `LICENSE` file for details.
+<sub>Not an official Minecraft product. Not connected to Mojang, Microsoft or CraftAttack.</sub>
