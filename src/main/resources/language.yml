@@ -39,7 +39,7 @@ messages:
   
   # Update checker
   update-available: "<prefix><yellow>A new version (<white><version></white>) is available on Modrinth!"
-  update-link: "<click:open_url:'https://modrinth.com/plugin/statusplugin'><aqua>[Click here to download]</aqua></click>"
+  update-link: "<click:open_url:'https://modrinth.com/plugin/statusplugin-like-in-craftattack'><aqua>[Click here to download]</aqua></click>"
 
   # Status Suggestions / Requests
   requests-disabled: "<prefix><red>Status suggestions are currently disabled."

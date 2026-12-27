@@ -19,7 +19,7 @@ import java.util.logging.Level;
  */
 public final class VersionChecker {
 
-    private static final String MODRINTH_API = "https://api.modrinth.com/v2/project/statusplugin/version";
+    private static final String MODRINTH_API = "https://api.modrinth.com/v2/project/statusplugin-like-in-craftattack/version";
 
     private static final HttpClient HTTP_CLIENT = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(10))
@@ -71,7 +71,7 @@ public final class VersionChecker {
                 String currentVersion = plugin.getPluginMeta().getVersion();
 
                 // Get download URL
-                String url = "https://modrinth.com/plugin/statusplugin";
+                String url = "https://modrinth.com/plugin/statusplugin-like-in-craftattack";
                 JSONArray files = latest.optJSONArray("files");
                 if (files != null && !files.isEmpty()) {
                     downloadUrl = files.getJSONObject(0).optString("url", downloadUrl);

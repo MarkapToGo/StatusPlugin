@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Fixed
+- The update check asked Modrinth for a project that does not exist, so admins were never told about new versions. It now uses the right address.
+
+---
+
 ## [7.1.6] - 2026-12-23
 
 ### Added
