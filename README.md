@@ -13,8 +13,6 @@ A status in front of the name, in chat and in the tab list, like in CraftAttack.
 
 </div>
 
-StatusPlugin is for Paper servers with Minecraft 26.2 to 26.4.1. It comes with 15 statuses, from `ADMIN` to `MINING`, and you can add as many of your own as you like.
-
 ## What it can do
 
 <img src="docs/pictures/features.png" width="100%" alt="The features of StatusPlugin. The list below has the same as text.">
@@ -42,40 +40,45 @@ StatusPlugin is for Paper servers with Minecraft 26.2 to 26.4.1. It comes with 1
 2. Put it into the `plugins` folder of your server.
 3. Restart the server. Players can use `/status` right away.
 
-You need Paper 26.2 or later and Java 25. [PlaceholderAPI](https://modrinth.com/plugin/placeholderapi), TAB and LibertyBans are optional.
+You need a Paper server. Modrinth shows which Minecraft versions each file is for. [PlaceholderAPI](https://modrinth.com/plugin/placeholderapi), TAB and LibertyBans are optional.
 
 > [!NOTE]
 > The tab list order and the nametags use scoreboard teams. If another plugin does too and they get in each other's way, switch off `tablist.sorting` and `nametag` in `config.yml`.
 
 ## Commands
 
-**For everyone**
+<img src="docs/pictures/commands.png" width="100%" alt="The commands for everyone and for admins, and the three permissions. The list below has the same as text.">
 
-| Command | What it does |
-|:--|:--|
-| `/status [status]` | Shows your status or sets a new one |
-| `/status-clear` | Removes your status |
-| `/status-preview <status>` | Shows how a status looks in chat |
-| `/status-suggest <format>` | Suggests a new status. `/status-suggest info` explains how. |
+Operators have all three permissions. You can lock any other status behind a permission too, see [Make it yours](#make-it-yours).
 
-**For admins**
+<details>
+<summary>The same as text, with every option</summary>
 
-| Command | What it does |
-|:--|:--|
-| `/status-admin set <player> <status>` | Sets the status of another player |
-| `/status-admin deaths <player> <action> [amount]` | Shows or changes deaths: `view`, `add`, `remove`, `set`, `reset` |
-| `/status-admin requests list` | Lists the suggestions of players |
-| `/status-admin requests accept <id> <name>` | Accepts one and gives it a name |
-| `/status-admin requests deny <id> <reason>` | Denies one and says why |
-| `/status-admin reload` | Loads the settings again |
+```text
+For everyone
+  /status [status]                                  See your status or set a new one
+  /status-clear                                     Remove your status
+  /status-preview <status>                          See how a status looks in chat
+  /status-suggest <format>                          Suggest a new status
+  /status-suggest info                              Learn how to write one
 
-| Permission | What it allows |
-|:--|:--|
-| `statusplugin.admin` | All admin commands and the status `ADMIN` |
-| `statusplugin.reload` | Only `/status-admin reload` |
-| `statusplugin.mod` | The status `MOD` |
+For admins
+  /status-admin set <player> <status>               Set the status of another player
+  /status-admin deaths <player> [view]              See how often someone died
+  /status-admin deaths <player> add <amount>        Add deaths (also: remove, set)
+  /status-admin deaths <player> reset               Back to zero
+  /status-admin requests list                       List the suggestions
+  /status-admin requests accept <id> <name>         Accept one and give it a name
+  /status-admin requests deny <id> <reason>         Deny one and say why
+  /status-admin reload                              Load the settings again
 
-Operators have all three. You can lock any other status behind a permission too.
+Permissions
+  statusplugin.admin                                All admin commands and the status ADMIN
+  statusplugin.reload                               Only /status-admin reload
+  statusplugin.mod                                  The status MOD
+```
+
+</details>
 
 ## Make it yours
 
@@ -149,7 +152,7 @@ The finished plugin is in `build/libs`.
 <summary>More for developers</summary>
 
 - [`benchmark`](benchmark) compares two versions of the plugin on a real server with 100 bots.
-- `./scripts/pictures.sh` draws the picture on this page.
+- `./scripts/pictures.sh` draws the pictures on this page.
 - [`CHANGELOG.md`](CHANGELOG.md) lists what changed in each version.
 
 </details>
